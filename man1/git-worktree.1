@@ -2,12 +2,12 @@
 .\"     Title: git-worktree
 .\"    Author: [FIXME: author] [see http://www.docbook.org/tdg5/en/html/author]
 .\" Generator: DocBook XSL Stylesheets v1.79.2 <http://docbook.sf.net/>
-.\"      Date: 2026-12-21
+.\"      Date: 2026-12-24
 .\"    Manual: Git Manual
-.\"    Source: Git 2.98.0
+.\"    Source: Git 2.98.0.67.gb8df996a24
 .\"  Language: English
 .\"
-.TH "GIT\-WORKTREE" "1" "2026-12-21" "Git 2\&.98\&.0" "Git Manual"
+.TH "GIT\-WORKTREE" "1" "2026-12-24" "Git 2\&.98\&.0\&.67\&.gb8df996" "Git Manual"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -187,8 +187,52 @@ a working tree elsewhere causing the worktree information to become dangling, se
 .PP
 \fBremove\fR
 .RS 4
-Remove a worktree\&. Only clean worktrees (no untracked files and no modification in tracked files) can be removed\&. Unclean worktrees or ones with submodules can be removed with
-\fB\-\-force\fR\&. The main worktree cannot be removed\&.
+Remove a worktree\&. The main worktree cannot be removed\&. Without
+\fB\-\-force\fR, a worktree is not removed in these cases:
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+The worktree has untracked files or modifications in tracked files\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+The worktree has submodules\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+The worktree is in the middle of a
+\fBgit\fR
+\fBrebase\fR,
+\fBgit\fR
+\fBam\fR,
+\fBgit\fR
+\fBbisect\fR,
+\fBgit\fR
+\fBcherry\-pick\fR
+or
+\fBgit\fR
+\fBrevert\fR\&. Removing the worktree would lose the state of that operation\&.
+.RE
 .RE
 .PP
 \fBrepair\fR [\fI<path>\fR\&.\&.\&.]
@@ -249,7 +293,9 @@ allows the move to proceed; use
 twice if the destination is locked\&.
 .sp
 \fBremove\fR
-refuses to remove an unclean worktree unless
+refuses to remove a worktree in the cases listed under
+\fBremove\fR
+above unless
 \fB\-\-force\fR
 is used\&. To remove a locked worktree, specify
 \fB\-\-force\fR
